@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    #login-container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      color: green;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    p.error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-container">
+    <h2>Login Form</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button id="login-btn">Login</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Simple state object
+    const state = {
+      email: '',
+      password: '',
+    };
+
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('message');
+    const loginBtn = document.getElementById('login-btn');
+
+    // Update state when input changes
+    emailInput.addEventListener('input', (e) => {
+      state.email = e.target.value;
+    });
+
+    passwordInput.addEventListener('input', (e) => {
+      state.password = e.target.value;
+    });
+
+    // Handle login
+    loginBtn.addEventListener('click', () => {
+      // Simple check
+      if(state.email === 'user@example.com' && state.password === '12345') {
+        message.textContent = 'Login Successful!';
+        message.classList.remove('error');
+      } else {
+        message.textContent = 'Invalid email or password';
+        message.classList.add('error');
+      }
+    });
+  </script>
+
+</body>
+</html>
